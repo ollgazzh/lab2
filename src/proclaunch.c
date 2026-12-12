@@ -63,17 +63,18 @@ int pl_poll(pl_process *proc, int *exit_code)
 #include <unistd.h>
 #include <sys/wait.h>
 #include <errno.h>
+#include <spawn.h>
+#include <extern.h>
+extern char **environ;
 
 int pl_start(const char *const argv[], pl_process *proc)
 {
-    pid_t pid = fork();
-    if (pid < 0)
-        return -1;
+    pid_t pid;
+    int res = posix_spawnp(&pid, argv[0], NULL, NULL, (char *const *)argv, environ);
 
-    if (pid == 0)
+    if (res != 0)
     {
-        execvp(argv[0], (char *const *)argv);
-        _exit(127);
+        return -1;
     }
 
     proc->pid = (long)pid;
