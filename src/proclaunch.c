@@ -64,7 +64,6 @@ int pl_poll(pl_process *proc, int *exit_code)
 #include <sys/wait.h>
 #include <errno.h>
 #include <spawn.h>
-#include <extern.h>
 extern char **environ;
 
 int pl_start(const char *const argv[], pl_process *proc)
